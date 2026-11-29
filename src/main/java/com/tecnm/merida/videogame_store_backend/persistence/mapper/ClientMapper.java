@@ -9,10 +9,11 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface ClientMapper {
 
+    @Mapping(target = "password", ignore = true)
     Client toClient(Cliente cliente);
 
     @InheritInverseConfiguration
-    @Mapping(target = "password", ignore = true)
+    @Mapping(target = "password", source = "password")
     @Mapping(target = "compras", ignore = true)
     Cliente toCliente(Client client);
 }

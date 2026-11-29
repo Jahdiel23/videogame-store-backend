@@ -40,3 +40,14 @@ out/
 application.properties
 application-dev.properties
 application-pdn.properties
+# Private environment files and local backups
+.env
+.env.*
+!.env.example
+*.backup
+*.dump
+*.log
+**/java_respaldo/
+**/java_equivocada/
+**/respaldo-main-java/
+**/respaldo-test-java/

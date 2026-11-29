@@ -8,5 +8,7 @@ import java.util.Optional;
 public interface ClienteCrudRepository extends CrudRepository<Cliente, String> {
 
     Optional<Cliente> findByCorreoElectronico(String correoElectronico);
+    Optional<Cliente> findByCorreoElectronicoIgnoreCase(String correoElectronico);
+    boolean existsByCorreoElectronicoIgnoreCaseAndIdNot(String correoElectronico, String id);
 
 }

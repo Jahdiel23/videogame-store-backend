@@ -50,7 +50,8 @@ public class VideogameController {
 
     @PostMapping
     @Operation(summary = "Create videogame", requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
-            required = true, content = @Content(mediaType = "application/json", examples = @ExampleObject(value = """
+            required = true, content = @Content(mediaType = "application/json",
+            examples = @ExampleObject(name = "videogameExample", value = """
             {"title":"Spider-Man 2","consoleId":1,"genre":"Accion","price":1299.00,"stock":10,"active":true}
             """))))
     @ApiResponse(responseCode = "201", description = "Record created")
@@ -62,7 +63,8 @@ public class VideogameController {
 
     @PutMapping("/{id}")
     @Operation(summary = "Replace videogame", requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
-            required = true, content = @Content(mediaType = "application/json", examples = @ExampleObject(value = """
+            required = true, content = @Content(mediaType = "application/json",
+            examples = @ExampleObject(name = "videogameUpdateExample", value = """
             {"title":"Spider-Man 2","consoleId":1,"genre":"Accion","price":1299.00,"stock":10,"active":true}
             """))))
     @ApiResponse(responseCode = "200", description = "Record updated")

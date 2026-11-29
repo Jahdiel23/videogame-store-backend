@@ -50,7 +50,7 @@ public class PurchaseController {
     @PostMapping
     @Operation(summary = "Create purchase and nested details", description = "Prices, totals, date and state are calculated by the server. CASH, CARD or TRANSFER. The complete purchase and stock changes are atomic.",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true,
-                    content = @Content(mediaType = "application/json", examples = @ExampleObject(value = """
+                    content = @Content(mediaType = "application/json", examples = @ExampleObject(name = "purchaseExample", value = """
                     {
                       "clientId": "2",
                       "paymentMethod": "CASH",

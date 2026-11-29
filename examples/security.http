@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:8081
+@token = PASTE_VALID_TOKEN_HERE
+
+### Missing token -> 401
+GET {{baseUrl}}/consoles
+
+### Invalid token -> 401
+GET {{baseUrl}}/consoles
+Authorization: Bearer invalid
+
+### Wrong credentials -> 401
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"correoElectronico":"jahdiel@gmail.com","password":"wrong"}
+
+### Missing password -> 400
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"correoElectronico":"jahdiel@gmail.com"}
+
+### Successful login -> 200
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{"correoElectronico":"jahdiel@gmail.com","password":"123456"}
+
+### Valid token -> 200
+GET {{baseUrl}}/consoles
+Authorization: Bearer {{token}}
+
+### Public OpenAPI specification
+GET {{baseUrl}}/v3/api-docs

@@ -34,12 +34,22 @@ public class ClienteRepository implements ClientRepository {
 
     @Override
     public Client save(Client client) {
-        Cliente cliente = mapper.toCliente(client);
+        Cliente cliente = clienteCrudRepository.findById(client.getId()).orElseGet(Cliente::new);
+        cliente.setId(client.getId());
+        cliente.setNombre(client.getNombre()); cliente.setApellidos(client.getApellidos());
+        cliente.setCelular(client.getCelular()); cliente.setDireccion(client.getDireccion());
+        cliente.setCorreoElectronico(client.getCorreoElectronico());
+        // Preserve the stored hash when PUT omits the password.
+        if (client.getPassword() != null) cliente.setPassword(client.getPassword());
         return mapper.toClient(clienteCrudRepository.save(cliente));
     }
 
     @Override
     public void delete(String clientId) {
         clienteCrudRepository.deleteById(clientId);
+    }
+    @Override
+    public boolean emailInUse(String email, String excludedId) {
+        return clienteCrudRepository.existsByCorreoElectronicoIgnoreCaseAndIdNot(email, excludedId);
     }
 }

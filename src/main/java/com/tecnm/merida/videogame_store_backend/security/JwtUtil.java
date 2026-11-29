@@ -17,9 +17,11 @@ public class JwtUtil {
     private final SecretKey signingKey;
 
     public JwtUtil(@Value("${app.jwt.secret}") String secret) {
-        this.signingKey = Keys.hmacShaKeyFor(
-                Decoders.BASE64.decode(secret)
-        );
+        byte[] decoded;
+        try { decoded = Decoders.BASE64.decode(secret); }
+        catch (RuntimeException ex) { throw new IllegalArgumentException("JWT_SECRET debe ser una clave Base64 valida.", ex); }
+        if (decoded.length < 32) throw new IllegalArgumentException("JWT_SECRET debe contener al menos 32 bytes despues de decodificar Base64.");
+        this.signingKey = Keys.hmacShaKeyFor(decoded);
     }
 
     public String generateToken(String clientId) {

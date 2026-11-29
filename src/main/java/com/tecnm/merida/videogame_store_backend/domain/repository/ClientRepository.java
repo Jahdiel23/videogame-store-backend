@@ -13,4 +13,5 @@ public interface ClientRepository {
     Client save(Client client);
 
     void delete(String clientId);
+    boolean emailInUse(String email, String excludedId);
 }

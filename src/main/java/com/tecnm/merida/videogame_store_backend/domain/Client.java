@@ -1,6 +1,13 @@
 package com.tecnm.merida.videogame_store_backend.domain;
 
 public class Client {
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY)
+    @io.swagger.v3.oas.annotations.media.Schema(accessMode = io.swagger.v3.oas.annotations.media.Schema.AccessMode.WRITE_ONLY,
+            description = "Obligatoria al crear; opcional al editar. Se guarda con BCrypt.")
+    private String password;
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
 
     private String id;
     private String nombre;
