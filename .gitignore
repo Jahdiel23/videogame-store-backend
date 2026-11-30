@@ -51,3 +51,8 @@ application-pdn.properties
 **/java_equivocada/
 **/respaldo-main-java/
 **/respaldo-test-java/
+
+# Shared, non-secret Spring configuration must be versioned
+!/src/main/resources/application.properties
+# Local diagnostic output
+/boot-error.txt
